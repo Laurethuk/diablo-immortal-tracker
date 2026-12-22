@@ -63,6 +63,120 @@ progress{color-scheme:dark}.actions button{flex:1;font-size:14px}
 .rift-boxes{display:grid;grid-template-columns:repeat(5,24px);gap:3px;align-items:center;width:max-content}.rift-boxes input[type=checkbox]{width:18px;height:18px;margin:3px}.rift-count{color:#d8b77f;font-size:12px;grid-column:1/-1}.mobile-task.rift-task{flex-wrap:wrap;padding:10px 0}.mobile-task .rift-boxes input{width:20px;height:20px;margin:2px}.mobile-task .rift-boxes{grid-template-columns:repeat(5,26px)}
 .weekly-table th:not(:first-child),.weekly-table td{text-align:center}.weekly-table .rift-boxes{margin:auto}.day-pair{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.day-pair label{display:inline-flex;align-items:center;gap:4px;border:1px solid #55505a;border-radius:6px;padding:3px 6px;font-size:13px;color:#e9e6e0;cursor:pointer}.day-pair input[type=checkbox]{margin:2px;width:20px;height:20px}.mobile-task .day-pair{flex-shrink:0}
 .daily-days{display:grid;grid-template-columns:repeat(7,minmax(22px,1fr));gap:2px;max-width:210px;margin:auto}.daily-days label{flex-direction:column;border:0;padding:0;gap:2px;font-size:11px}.daily-days input[type=checkbox]{width:17px;height:17px;margin:2px}.daily-count{grid-column:1/-1;text-align:center;color:#d8b77f;font-size:12px}.corvus-days{gap:3px}.corvus-days label{padding:3px}.corvus-days input[type=checkbox]{width:17px;height:17px}@media(max-width:600px){.mobile-task:has(.daily-days),.mobile-task:has(.corvus-days){flex-wrap:wrap;padding:10px 0}.mobile-task .daily-days{margin:0;max-width:none;width:100%}.daily-days input[type=checkbox]{width:23px;height:23px}.mobile-task .corvus-days{flex-shrink:1}}
+/* LaurethUK Theme v2.1 */
+body {
+  background: #0c0e13;
+  color: #e9edf5;
+}
+
+header {
+  background: linear-gradient(110deg,
+    #09243c, #101116 48%, #390d15);
+  border: 1px solid #394354;
+  border-bottom: 2px solid #d92338;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+header small {
+  color: #79bfff;
+  letter-spacing: 2px;
+}
+
+h1 {
+  color: #ffffff;
+}
+
+h2 {
+  color: #f2f4fa;
+}
+
+nav button {
+  background: #141c29;
+  border-color: #345477;
+}
+
+nav button.active,
+.mobile-weeks .active {
+  background: linear-gradient(110deg,
+    #125ba0, #b51d32);
+  color: white;
+  border-color: #668cbd;
+}
+
+section, .gear-main, .affix-side {
+  background: #141820;
+  border-color: #35435a;
+}
+
+.weekly-table tr:first-child {
+  background: #14283e;
+}
+
+.weekly-table tr:nth-child(even) {
+  background: #ffffff04;
+}
+
+.weekly-table td:nth-child(odd) {
+  background: #268cff08;
+}
+
+.weekly-table td {
+  border-left: 1px solid #293344;
+}
+
+.weekly-table tr:hover {
+  background: #233044;
+}
+
+th, .mobile-task {
+  color: #e0e7f2;
+}
+
+input[type=checkbox] {
+  accent-color: #328fe8;
+  color-scheme: dark;
+}
+
+progress {
+  accent-color: #328fe8;
+}
+
+progress::-webkit-progress-bar {
+  background: #292e39;
+  border-radius: 8px;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg,
+    #e1263c, #258cf5);
+  border-radius: 8px;
+}
+
+.meters > div:last-child
+progress::-webkit-progress-value {
+  background: #26a875;
+}
+
+button[data-reset] {
+  color: #ff9aa6;
+  border-color: #74313d;
+  background: #301820;
+}
+
+.day-pair label {
+  border-color: #3b4b61;
+}
+
+.rift-count, .daily-count {
+  color: #79bfff;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px 12px;
+  }
+}
 </style><main><header><small>LAURETHUK • COMMUNITY TOOLS</small><h1>Diablo Immortal Tracker</h1><p>Track your gear, plan your affixes and complete your weekly activities.</p></header><nav id="nav"></nav><section id="panel"></section><div class="actions"><button id="export">Export progress</button><button id="import">Import progress</button><input id="file" type="file" accept=".json,application/json" hidden></div><small id="save" role="status">Progress is stored in this browser. Export a backup before clearing browser data.</small><footer><a href="https://www.youtube.com/@LaurethUK">YouTube</a> · <a href="https://discord.gg/QqpQ2qEFqZ">Join the community</a><p>Unofficial fan-made tracker. Not affiliated with Blizzard. Affix recommendations are transcribed from the supplied community guide and are not independently verified.</p></footer></main><script>
 const sets=["Grace of the Flagellant", "Untouchable Mountebank", "War Rags of Shal'baas", "Shepherd's Call to Wolves", "Feasting Baron's Pack", "Vithu's Urges", "Gloomguide's Prize", "Banquet of Eyes", "Seeds of Sown Gold", "Angmet's Conflagration", "Restitution in Blood", "Houlga's Hunger", "Spoils of Vainglory"];const slots=['Collar','Belt','Gloves','Boots','Ring 1','Ring 2','Bracelet 1','Bracelet 2'];const tasks=[['Vanguard','Monday','Thursday'],['Raids','Monday','Thursday'],['Verge (61 gems)'],['Terror Rift (TR) ×10'],['Diablo'],['Akeba'],['Towers'],['Def. Cyngar'],['Bounties (HSB)'],['Sharval Boss'],['Shadow Contracts Familiar','Monday','Thursday'],['Shardstorm'],['Vault (40 chests)'],['Corvus','Monday','Wednesday','Friday'],['Monster Essence ×3 Daily','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],['Daily Gems (12)','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']];const tabs=['PvE Gear','PvP Gear','Weekly Tasks'];const key='laurethuk-di-tracker-v1';let state={gear:{},tasks:{}};try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.gear&&s.tasks)state=s}catch{}let active=0;let mobileSet=[0,0],mobileWeek=0,affixOpen=[false,false];const mobile=matchMedia("(max-width:600px)");const panel=document.querySelector('#panel');function save(){try{localStorage.setItem(key,JSON.stringify(state));document.querySelector('#save').textContent='Progress saved in this browser.'}catch{document.querySelector('#save').textContent='Browser storage unavailable. Export your progress to keep it.'}}function meter(n,total,label){return `<p>${label}: <strong>${n} / ${total}</strong></p><progress value="${n}" max="${total}"></progress>`}function affixes(mode){let rows=['Necklace 3/3','Belt 2/2','Gloves 3/3','Boots 2/2','Rings 3/3','Bracelets 2/2'];let pve=['Skill cooldown reduction / continuous damage decrease / movement speed','Beneficial effect duration / maximum life','Skill cooldown reduction / damage to demons / damage loss control','Beneficial effect duration / maximum life','Skill cooldown reduction / movement speed / damage to shielded enemies','Maximum life / damage taken reduction'];let pvp=['Skill cooldown reduction / damage to players / damage reduction from players',pve[1],'Skill cooldown reduction / damage to players / damage loss control',pve[3],'Skill cooldown reduction / damage to players / damage reduction from players','Maximum life / damage reduction from players'];return '<div class="affix-heading"><h2>Recommended affixes</h2></div>'+[mode==='pvp'?pvp:pve].map((a)=>`<h3 class="${mode}">${mode==='pvp'?'PvP':'PvE'}</h3><div class="scroll"><table>${rows.map((r,j)=>`<tr><th>${r}</th><td>${a[j].split(' / ').map(x=>`<span>${x}</span>`).join('')}</td></tr>`).join('')}</table></div><p>For 2/2 items, aim for <strong>Fortitude and Willpower.</strong></p>${mode==='pvp'?'':'<p>Original guide suggests movement speed affixes may be unnecessary with Blood-Soaked Jade and Hellbound Desire.</p>'}`).join('');}function mobileGear(mode){let i=mobileSet[active];return `<label class="mobile-picker">Select equipment set<select id="mobile-set">${sets.map((s,j)=>`<option value="${j}" ${j===i?'selected':''}>${s}</option>`).join('')}</select></label><div class="mobile-slots">${slots.map((slot,j)=>{let k=`${mode}-${i}-${j}`,v=state.gear[k]||0;return `<label>${slot}<select data-gear="${k}" data-state="${v}">${['Missing','Collected','Perfected'].map((x,a)=>`<option value="${a}" ${a===v?'selected':''}>${x}</option>`).join('')}</select></label>`}).join('')}</div>`}
 function taskDone(e,w){return e.k==='3-0'?riftCount(w)===10:!!state.tasks[`${e.k}-${w}`]}
