@@ -1,0 +1,63 @@
+name: Companion Supabase Health
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-health
+  cancel-in-progress: false
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Check Supabase health
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          HC_URL: ${{ secrets.HEALTHCHECKS_PING_URL }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_KEY" || -z "$HC_URL" ]]; then
+            echo "Required repository secrets are missing."
+            exit 1
+          fi
+
+          if curl --fail --silent --show-error \
+            --connect-timeout 10 \
+            --max-time 20 \
+            --retry 2 \
+            --retry-delay 5 \
+            --header "apikey: $SUPABASE_KEY" \
+            --output /dev/null \
+            "${SUPABASE_URL%/}/auth/v1/health"; then
+
+            echo "Supabase health check passed."
+
+            curl --fail --silent --show-error \
+              --max-time 20 \
+              --retry 2 \
+              --output /dev/null \
+              "${HC_URL%/}"
+
+          else
+
+            echo "Supabase health check failed."
+
+            curl --fail --silent --show-error \
+              --max-time 20 \
+              --retry 2 \
+              --output /dev/null \
+              "${HC_URL%/}/fail"
+
+            exit 1
+          fi
